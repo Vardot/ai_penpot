@@ -87,7 +87,7 @@ class PenpotDesignContext extends FunctionCallBase implements ExecutableFunction
   /**
    * {@inheritdoc}
    */
-  public function execute() {
+  public function execute(?object $object = NULL) {
     if (
       !$this->currentUser->hasPermission('use ai penpot design context')
       && !$this->currentUser->hasPermission('administer ai agents')
