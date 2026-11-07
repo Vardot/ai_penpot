@@ -9,6 +9,7 @@ use Drupal\Core\Logger\LoggerChannelFactoryInterface;
 use Drupal\ai_penpot\PenpotContextClient;
 use Drupal\Tests\UnitTestCase;
 use GuzzleHttp\ClientInterface;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * Unit-tests the pure design-context helpers of the Penpot client.
@@ -19,19 +20,18 @@ use GuzzleHttp\ClientInterface;
  * are mocked purely to instantiate the class for the one instance method.
  *
  * @coversDefaultClass \Drupal\ai_penpot\PenpotContextClient
- *
- * @group ai_penpot
  */
+#[Group('ai_penpot')]
 class PenpotSummaryTest extends UnitTestCase {
 
   /**
-   * Builds a client with inert (mocked) dependencies.
+   * Builds a client with inert (stubbed) dependencies.
    */
   protected function client(): PenpotContextClient {
     return new PenpotContextClient(
-      $this->createMock(ClientInterface::class),
-      $this->createMock(ConfigFactoryInterface::class),
-      $this->createMock(LoggerChannelFactoryInterface::class),
+      $this->createStub(ClientInterface::class),
+      $this->createStub(ConfigFactoryInterface::class),
+      $this->createStub(LoggerChannelFactoryInterface::class),
       NULL,
     );
   }

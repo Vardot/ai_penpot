@@ -6,12 +6,13 @@ namespace Drupal\Tests\ai_penpot\Unit;
 
 use Drupal\ai_penpot\PenpotContextClient;
 use Drupal\Tests\UnitTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 
 /**
  * @coversDefaultClass \Drupal\ai_penpot\PenpotContextClient
- *
- * @group ai_penpot
  */
+#[Group('ai_penpot')]
 class PenpotUrlParseTest extends UnitTestCase {
 
   /**
@@ -75,9 +76,8 @@ class PenpotUrlParseTest extends UnitTestCase {
 
   /**
    * @covers ::parsePenpotUrl
-   *
-   * @dataProvider urlProvider
    */
+  #[DataProvider('urlProvider')]
   public function testParsePenpotUrl(string $url, string $expected_file_id, string $expected_page_id): void {
     $result = PenpotContextClient::parsePenpotUrl($url);
 

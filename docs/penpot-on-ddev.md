@@ -125,7 +125,7 @@ MCP (docs: <https://help.penpot.app/mcp/>) in two modes:
   use Local mode; it works against any plugins-enabled Penpot including a DDEV instance.
 
 ```
- new `claude` terminal ─HTTP(MCP)→ server http://localhost:4401/mcp   (node:22 container, host network)
+ new `claude` terminal ─HTTP(MCP)→ server http://localhost:4401/mcp   (node:24 container, host network)
         │  WebSocket bridge ws://localhost:4402
         ▼
  Penpot MCP Plugin (in the browser tab) ─Plugin API→ https://penpot.ddev.site (the live file)
@@ -140,8 +140,8 @@ can no longer touch the design.
 1. **Enable plugins** — `enable-plugins` in `PENPOT_FLAGS` (both services), `ddev restart`. Verify:
    `docker exec ddev-penpot-penpot-frontend sh -c 'echo $PENPOT_FLAGS'`.
 
-2. **Run the MCP server** in a `node:22` container on the host network (the host's own Node may be v20;
-   the container supplies v22). `npx @penpot/mcp@stable` bootstraps a pnpm monorepo — two traps:
+2. **Run the MCP server** in a `node:24` container on the host network (the host's own Node may be v20;
+   the container supplies v24). `npx @penpot/mcp@stable` bootstraps a pnpm monorepo — two traps:
    host Node 20 fails (`node:sqlite`), and pnpm 11 aborts on the supply-chain gate
    (`ERR_PNPM_IGNORED_BUILDS`). Working recipe:
 
@@ -156,7 +156,7 @@ can no longer touch the design.
    YAML
    docker rm -f penpot-mcp-server 2>/dev/null
    docker run -d --name penpot-mcp-server --network host \
-     -e CI=false -v "$SD/package:/pkg" -w /pkg node:22 \
+     -e CI=false -v "$SD/package:/pkg" -w /pkg node:24 \
      sh -c 'corepack enable; corepack prepare pnpm@11.13.0 --activate; \
             pnpm rebuild esbuild sharp; pnpm -r run build; pnpm -r --parallel run start'
    sleep 40 && docker logs penpot-mcp-server 2>&1 | tail -15
@@ -189,7 +189,7 @@ can no longer touch the design.
 
 | Symptom | Fix |
 |---|---|
-| `No such built-in module: node:sqlite` | Ran on host Node 20 — use the `node:22` container. |
+| `No such built-in module: node:sqlite` | Ran on host Node 20 — use the `node:24` container. |
 | `ERR_PNPM_IGNORED_BUILDS` | Missing `onlyBuiltDependencies` block, or skipped `pnpm rebuild esbuild sharp`. |
 | Plugins dialog missing (Ctrl+Alt+P does nothing) | `enable-plugins` not set, or no `ddev restart`. |
 | Manifest won't load | Server not running / not on `--network host`; `curl http://localhost:4400/manifest.json`. |
